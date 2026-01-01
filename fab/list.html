@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Courses We Offer</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gold: "#d4af37",
+            dark: "#0a0a0a"
+          },
+          animation: {
+            'spark': 'spark 1s infinite'
+          },
+          keyframes: {
+            spark: {
+              '0%, 100%': { backgroundPosition: '0 0' },
+              '50%': { backgroundPosition: '100% 100%' }
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* welding sparks overlay effect */
+    .welding-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      background: url('https://i.imgur.com/4NZ6uLY.png') repeat;
+      background-size: 200px 200px;
+      opacity: 0;
+      transition: opacity 0.5s;
+      z-index: 50;
+    }
+    .welding-bg.show {
+      opacity: 0.3;
+      animation: spark 1s infinite;
+    }
+  </style>
+</head>
+
+<body class="bg-gray-100 text-gray-900 p-6 relative">
+
+<!-- Welding Background -->
+<div class="welding-bg"></div>
+
+<section class="max-w-4xl mx-auto">
+
+<div class="group border-2 border-gold rounded-xl overflow-hidden bg-dark text-gold">
+
+<div class="px-6 py-4 text-center text-2xl font-bold cursor-pointer">
+  Courses We Offer ▾
+</div>
+
+<div class="max-h-0 overflow-hidden transition-all duration-700 group-hover:max-h-[3000px] bg-gray-900">
+
+<!-- 1 -->
+<div class="border-t border-gold/30">
+  <button class="course-btn w-full text-left px-6 py-4 font-semibold text-gold flex justify-between">
+    <span>1. Introduction to Welding & Safety</span>
+    <span class="italic text-sm text-gold/80">Click here to view</span>
+  </button>
+  <div class="course-body hidden px-6 pb-4 text-gray-200">
+    This foundational course introduces students to the principles of welding while emphasizing the importance of safety in the workshop. Students will learn the proper use of personal protective equipment (PPE) including welding gloves, helmets, aprons, and boots to protect against burns, sparks, and metal debris. The course covers essential workshop safety rules, highlighting potential hazards such as hot surfaces, electrical equipment, flammable materials, and poor ventilation. Fire prevention techniques, emergency response procedures, and safe handling of welding tools and gases are key components of the curriculum. Learners will also be taught about ergonomics, safe lifting practices, and proper workspace organization to minimize accidents. Through demonstrations, discussions, and practical exercises, students develop an understanding of the critical role safety plays in welding and fabrication. By the end of this course, participants will not only be able to identify risks but also implement preventive measures, creating a safer and more efficient working environment. This foundation ensures that as students advance to more complex welding techniques, they maintain high standards of safety and professionalism.
+  </div>
+</div>
+
+<!-- 2 -->
+<div class="border-t border-gold/30">
+  <button class="course-btn w-full text-left px-6 py-4 font-semibold text-gold flex justify-between">
+    <span>2. Basic Metal Fabrication Techniques</span>
+    <span class="italic text-sm text-gold/80">Click here to view</span>
+  </button>
+  <div class="course-body hidden px-6 pb-4 text-gray-200">
+    This course introduces students to the essential skills of metal fabrication, providing a strong foundation for more advanced welding and fabrication work. Learners will gain hands-on experience in cutting, bending, and rolling metals to create precise shapes and components. Emphasis is placed on accurate measuring, marking, and layout techniques to ensure that fabricated parts meet design specifications. Students will become proficient in using basic hand tools such as hammers, pliers, files, shears, and squares, learning how to handle them safely and effectively. The course also covers different types of metals and their properties, helping students understand which materials are best suited for various applications. Through practical exercises, learners develop an eye for precision and attention to detail, mastering the fundamental processes that underpin all fabrication projects. By the end of the course, students will be able to prepare, shape, and assemble metal components accurately, laying the groundwork for advanced welding, structural assembly, and custom fabrication projects. This training ensures students are well-prepared for real-world fabrication tasks while fostering problem-solving skills and technical confidence.
+  </div>
+</div>
+
+<!-- 3 -->
+<div class="border-t border-gold/30">
+  <button class="course-btn w-full text-left px-6 py-4 font-semibold text-gold flex justify-between">
+    <span>3. Shielded Metal Arc Welding (SMAW)</span>
+    <span class="italic text-sm text-gold/80">Click here to view</span>
+  </button>
+  <div class="course-body hidden px-6 pb-4 text-gray-200">
+    This course focuses on Shielded Metal Arc Welding, commonly known as SMAW or stick welding, a versatile and widely used welding process. Students will learn the selection of appropriate electrodes for different metals and applications, as well as proper arc striking and maintenance techniques. Emphasis is placed on bead formation, penetration control, and achieving strong, consistent welds in various positions, including flat, horizontal, and vertical. Practical exercises allow learners to practice welding mild steel, cast iron, and other common metals, building confidence and skill in handling the welding rod and maintaining correct angles. The course also addresses welding defects, troubleshooting, and techniques for achieving clean, professional-quality welds. Safety practices specific to SMAW, including electrical hazard precautions and proper ventilation, are reinforced throughout. By the end of this course, students will have the ability to perform effective stick welding in a variety of settings, preparing them for employment in fabrication shops, construction, and maintenance roles.
+  </div>
+</div>
+
+<!-- 4 -->
+<div class="border-t border-gold/30">
+  <button class="course-btn w-full text-left px-6 py-4 font-semibold text-gold flex justify-between">
+    <span>4. Gas Metal Arc Welding (MIG)</span>
+    <span class="italic text-sm text-gold/80">Click here to view</span>
+  </button>
+  <div class="course-body hidden px-6 pb-4 text-gray-200">
+    This course provides students with comprehensive training in Gas Metal Arc Welding, commonly referred to as MIG welding. Learners will gain a thorough understanding of wire-feed settings, proper selection and use of shielding gases, and techniques for welding thin to medium-gauge metals. Emphasis is placed on producing clean, strong welds with minimal spatter while maintaining correct travel speed, angle, and arc length. Practical sessions allow students to practice welding in flat, horizontal, vertical, and overhead positions, building confidence and versatility. The course also covers the preparation of workpieces, joint design, and safety protocols specific to MIG welding, including proper ventilation and protective equipment. Students will learn to troubleshoot common welding issues such as porosity, burn-through, and wire feeding problems. By the end of the course, learners will be able to execute precise and efficient MIG welds suitable for industrial and fabrication applications, equipping them with skills that are highly valued in manufacturing, automotive, and construction sectors.
+  </div>
+</div>
+
+<!-- 5 -->
+<div class="border-t border-gold/30">
+  <button class="course-btn w-full text-left px-6 py-4 font-semibold text-gold flex justify-between">
+    <span>5. Gas Tungsten Arc Welding (TIG)</span>
+    <span class="italic text-sm text-gold/80">Click here to view</span>
+  </button>
+  <div class="course-body hidden px-6 pb-4 text-gray-200">
+    This advanced course focuses on Gas Tungsten Arc Welding, also known as TIG welding, a process prized for its precision and ability to work with stainless steel, aluminum, and other non-ferrous metals. Students will learn to select and prepare tungsten electrodes, control arc stability, and manage heat input for small, intricate welds. Techniques for joint preparation, filler rod usage, and maintaining clean, high-quality welds are emphasized. Practical exercises provide hands-on experience in flat, horizontal, vertical, and overhead positions, with attention to producing aesthetically clean welds with minimal spatter. The course also addresses troubleshooting common TIG welding issues, including tungsten contamination and porosity, while reinforcing safety practices such as the use of PPE and proper ventilation. By the end of this course, students will possess the skills necessary to perform precise, high-quality TIG welds suitable for aerospace, automotive, and specialty fabrication projects.
+  </div>
+</div>
+
+<!-- 6 -->
+<div class="border-t border-gold/30">
+  <button class="course-btn w-full text-left px-6 py-4 font-semibold text-gold flex justify-between">
+    <span>6. Oxy-Acetylene Welding, Brazing & Cutting</span>
+    <span class="italic text-sm text-gold/80">Click here to view</span>
+  </button>
+  <div class="course-body hidden px-6 pb-4 text-gray-200">
+    This course introduces students to oxy-acetylene welding, brazing, and cutting techniques, providing versatile skills for metalworking and fabrication. Learners will become proficient in setting up torches, regulating gas pressures, and safely handling acetylene and oxygen cylinders. The course emphasizes proper flame control, heating techniques, and joint preparation to achieve strong, precise welds and brazed connections. Students will practice cutting metals of various thicknesses, using both straight and intricate patterns, and learn how to combine cutting and welding for complex fabrication tasks. Practical exercises focus on proper alignment, tack welding, and maintaining consistent heat application to prevent warping or material damage. Safety is a central component, covering hazards such as fire, fumes, and flashback, as well as the use of protective gear including goggles, gloves, and aprons. By the end of this course, learners will be able to perform metal cutting, brazing, and oxy-acetylene welding with confidence and precision, skills that are essential for automotive repair, maintenance, and structural fabrication projects. This training equips students with both practical expertise and safety awareness, preparing them for professional metalworking environments.
+  </div>
+</div>
+
+<!-- 7 -->
+<div class="border-t border-gold/30">
+  <button class="course-btn w-full text-left px-6 py-4 font-semibold text-gold flex justify-between">
+    <span>7. Structural Fabrication & Blueprint Reading</span>
+    <span class="italic text-sm text-gold/80">Click here to view</span>
+  </button>
+  <div class="course-body hidden px-6 pb-4 text-gray-200">
+    This course equips students with the knowledge and skills needed to interpret engineering drawings and fabricate structural components accurately. Learners will study symbols, welding codes, and standard conventions used in blueprints, enabling them to translate design plans into physical structures. Emphasis is placed on layout techniques, measurement accuracy, and assembly of beams, columns, and frameworks according to industry specifications. Practical workshops allow students to practice cutting, fitting, and welding structural components, using jigs and fixtures to ensure proper alignment and structural integrity. The course also covers techniques for joining metal parts, maintaining tolerances, and inspecting assemblies for quality and safety compliance. By completing this course, students gain the ability to work efficiently with technical drawings, assemble structural frameworks, and contribute effectively to construction and fabrication projects. These skills are highly valuable for careers in building construction, industrial fabrication, and mechanical workshops.
+  </div>
+</div>
+
+<!-- 8 -->
+<div class="border-t border-gold/30">
+  <button class="course-btn w-full text-left px-6 py-4 font-semibold text-gold flex justify-between">
+    <span>8. Fabrication of Gates, Doors, Railings & Frames</span>
+    <span class="italic text-sm text-gold/80">Click here to view</span>
+  </button>
+  <div class="course-body hidden px-6 pb-4 text-gray-200">
+    This practical course focuses on the fabrication of common metal products such as gates, doors, railings, window protectors, and structural frames. Students will learn how to interpret simple design drawings and convert them into finished products using accurate measuring, marking, cutting, and welding techniques. Emphasis is placed on proper alignment, squaring, and the use of jigs and fixtures to ensure strength, balance, and professional finishing. Learners will engage in hands-on workshop projects that simulate real-life fabrication jobs, helping them develop confidence and speed. The course also covers surface finishing techniques such as grinding, polishing, painting, and corrosion protection to enhance durability and appearance. By the end of the course, students will be able to independently fabricate high-quality metal structures suitable for residential, commercial, and industrial use, preparing them for self-employment or workshop-based jobs.
+  </div>
+</div>
+
+<!-- 9 -->
+<div class="border-t border-gold/30">
+  <button class="course-btn w-full text-left px-6 py-4 font-semibold text-gold flex justify-between">
+    <span>9. Pipe Welding & Fittings</span>
+    <span class="italic text-sm text-gold/80">Click here to view</span>
+  </button>
+  <div class="course-body hidden px-6 pb-4 text-gray-200">
+    This course is designed to train students in pipe welding and fitting techniques used in industries such as oil and gas, plumbing, power plants, and industrial installations. Students will learn pipe preparation methods, including cutting, beveling, alignment, and tack welding. The course emphasizes root pass, filler pass, and cap pass techniques to ensure strong, leak-free joints. Learners will practice welding pipes in various positions ranging from 1G to 6G, building skill and confidence in both fixed and rotating pipe setups. Safety procedures, material handling, and inspection of welded joints are also covered. By the end of this course, students will have the technical ability required for professional pipe welding tasks and industry-standard applications.
+  </div>
+</div>
+
+<!-- 10 -->
+<div class="border-t border-gold/30">
+  <button class="course-btn w-full text-left px-6 py-4 font-semibold text-gold flex justify-between">
+    <span>10. Welding Quality & Control Inspection</span>
+    <span class="italic text-sm text-gold/80">Click here to view</span>
+  </button>
+  <div class="course-body hidden px-6 pb-4 text-gray-200">
+    This course introduces students to welding quality control and inspection methods used to ensure safe, strong, and reliable welds. Learners will study common welding defects such as cracks, porosity, undercut, and lack of fusion, along with their causes and prevention methods. The course covers visual inspection techniques, measurement tools, and basic non-destructive testing concepts. Emphasis is placed on adherence to welding codes, standards, and workplace quality requirements. Through practical examples, students learn how to evaluate weld quality, correct defects, and maintain consistency in fabrication work. By the end of the course, students will understand the importance of quality assurance in welding and be capable of producing and inspecting welds that meet professional and industrial standards.
+  </div>
+</div>
+
+</div>
+</div>
+</section>
+
+<script>
+  const weldingBg = document.querySelector('.welding-bg');
+  document.querySelectorAll(".course-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const body = btn.nextElementSibling;
+      body.classList.toggle("hidden");
+
+      // show welding animation for 1 second
+      weldingBg.classList.add('show');
+      setTimeout(() => weldingBg.classList.remove('show'), 1000);
+    });
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,576 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="stylesheet" href="list.html">
+<title>Fabian Welding & Fabrication</title>
+<style>
+:root {
+  --gold: #d4af37;
+  --dark: #0a0a0a;
+  --light: #f5f5f5;
+  --smooth: cubic-bezier(0.4, 0, 0.2, 1);
+}
+body { margin:0; font-family:Arial,sans-serif; background:var(--light); color:#222; transition:0.4s ease; overflow-x:hidden; }
+body.dark { background:var(--dark); color:var(--light); }
+
+#loader { position:fixed; top:0; left:0; width:100%; height:100%; background:var(--dark); display:flex; justify-content:center; align-items:center; z-index:9999; }
+.spinner { width:70px; height:70px; border:6px solid rgba(255,255,255,0.2); border-top-color:var(--gold); border-radius:50%; animation:spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+#loginPopup {
+  position: fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:#000000e0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:10000;
+}
+#loginBox {
+  background:white;
+  padding:35px;
+  width:350px;
+  border-radius:12px;
+  text-align:center;
+  box-shadow:0 0 18px rgba(0,0,0,0.5);
+}
+#loginBox input {
+  width:100%;
+  padding:12px;
+  margin-bottom:15px;
+  border:2px solid var(--gold);
+  border-radius:8px;
+}
+#loginBox button {
+  width:100%;
+  padding:12px;
+  background:var(--gold);
+  color:var(--dark);
+  border:none;
+  border-radius:8px;
+  font-size:18px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+
+#menuIcon {
+  display: none;
+  font-size: 30px;
+  cursor: pointer;
+  color: var(--gold);
+}
+
+#mobileMenu {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 260px;
+  height: 100%;
+  background: var(--dark);
+  padding: 80px 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  transition: 0.4s ease;
+  z-index: 10002;
+}
+
+#mobileMenu a {
+  color: var(--gold);
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+#closeMenu {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 26px;
+  color: white;
+  cursor: pointer;
+}
+
+#menuOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: none;
+  z-index: 10001;
+}
+
+
+#mobileMenu.active {
+  right: 0;
+}
+#menuOverlay.active {
+  display: block;
+}
+
+
+@media (max-width: 768px) {
+  nav {
+    display: none;
+  }
+  #menuIcon {
+    display: block;
+  }
+}
+
+/* === Courses Dropdown === */
+.course-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.course-dropdown-content {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: var(--dark);
+  border: 2px solid var(--gold);
+  border-radius: 8px;
+  min-width: 220px;
+  z-index: 2000;
+  padding: 10px 0;
+}
+
+.course-dropdown-content a {
+  display: block;
+  padding: 10px 20px;
+  color: var(--gold);
+  text-decoration: none;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.course-dropdown-content a:hover {
+  background: rgba(212, 175, 55, 0.15);
+}
+
+/* Show on hover */
+.course-dropdown:hover .course-dropdown-content {
+  display: block;
+}
+/* === Dropdown Animation === */
+.course-dropdown-content {
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  pointer-events: none;
+}
+
+.course-dropdown:hover .course-dropdown-content {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* Arrow rotation */
+.course-dropdown > a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.course-dropdown:hover > a span {
+  transform: rotate(180deg);
+}
+
+/* Mobile dropdown */
+@media (max-width: 768px) {
+  .course-dropdown-content {
+    position: static;
+    border: none;
+    background: transparent;
+    padding-left: 15px;
+  }
+
+  .course-dropdown-content a {
+    font-size: 16px;
+    padding: 8px 0;
+  }
+}
+
+
+
+
+header { background:var(--dark); color:var(--gold); padding:20px 40px; display:flex; align-items:center; justify-content:space-between; border-bottom:2px solid var(--gold); position:sticky; top:0; z-index:1000; }
+header h1 { margin:0; font-size:28px; }
+nav a { color: var(--gold); margin-left:20px; text-decoration:none; font-weight:bold; transition:0.3s; }
+nav a:hover { color:white; }
+#darkToggle { padding:8px 12px; border:2px solid var(--gold); background:transparent; color:var(--gold); cursor:pointer; border-radius:5px; }
+
+.hero { background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('hero.jpg'); background-size:cover; background-position:center; padding:120px 30px; text-align:center; color: var(--gold); }
+.hero h2 { font-size:40px; }
+.hero p { font-size:20px; }
+
+.section { padding:60px 30px; max-width:1100px; margin:40px auto; border-radius:15px; border:2px solid var(--gold); background:white; box-shadow:0 4px 12px rgba(0,0,0,0.3); transition:0.4s var(--smooth); }
+body.dark .section { background:#222; }
+.section:hover { transform:translateY(-5px); box-shadow:0 6px 20px rgba(0,0,0,0.4); }
+.section h3 { border-left:6px solid var(--gold); padding-left:10px; color:var(--gold); font-size:28px; margin-bottom:20px; }
+.section img { width:400px; max-height:400px; object-fit:cover; border-radius:10px; margin-bottom:20px; }
+
+#popup { position:fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.9); display:none; justify-content:center; align-items:center; z-index:9998; }
+#popup img { width:80%; max-width:800px; border:3px solid var(--gold); border-radius:10px; }
+
+input, textarea { padding:12px; width:100%; border:2px solid var(--gold); border-radius:8px; background:transparent; color:inherit; margin-bottom:15px; }
+button { padding:12px; background:var(--gold); color:var(--dark); border:none; font-size:18px; border-radius:8px; cursor:pointer; font-weight:bold; }
+
+.whatsapp-btn { position:fixed; bottom:20px; right:20px; background:#25D366; color:white; padding:15px 20px; border-radius:50px; text-decoration:none; font-weight:bold; }
+
+.catalogue { display:grid; grid-template-columns: repeat(auto-fit,minmax(250px,1fr)); gap:20px; }
+.catalogue-item { border:2px solid var(--gold); border-radius:10px; padding:15px; background:#f9f9f9; text-align:center; }
+.catalogue-item img { width:200px; height:200px; object-fit:cover; border-radius:10px; margin-bottom:10px; }
+
+.testimonials { display:flex; flex-direction:column; gap:20px; }
+.test-box { border-left:6px solid var(--gold); padding-left:15px; background:#f5f5f5; padding:15px; border-radius:10px; }
+body.dark .test-box { background:#333; color:var(--light); }
+
+footer { background:var(--dark); color:var(--gold); text-align:center; padding:25px; border-top:2px solid var(--gold); margin-top:40px; }
+
+@media(max-width:768px){ header{flex-direction:column;text-align:center;} nav{margin-top:10px;} }
+</style>
+</head>
+<body>
+  <!-- ADMIN LOGIN -->
+
+<!-- <div id="loginPopup">
+  <div id="loginBox">
+    <h2 style="margin-bottom:20px; color:#333;">Admin Login</h2>
+    <input id="adminUser" type="text" placeholder="Enter Username">
+    <input id="adminPass" type="password" placeholder="Enter Password">
+    <button onclick="adminLogin()">Login</button>
+    <p id="loginMsg" style="margin-top:15px; font-weight:bold; color:red;"></p>
+  </div>
+</div> -->
+
+<div id="loader"><div class="spinner"></div></div>
+
+<header >
+  <h1>Fabian Welding & Fabrication</h1>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#projects">Projects</a>
+    <a href="#catalogue">Catalogue</a>
+    <a href="#testimonials">Testimonials</a>
+    <a href="#contact">Contact</a>
+    
+
+    <div class="course-dropdown">
+  <a href="list.html">Courses <span>▾</span></a>
+
+  <div class="course-dropdown-content">
+    <a href="list.html#intro">Introduction to Welding</a>
+    <a href="list.html#fabrication">Basic Metal Fabrication</a>
+    <a href="list.html#arc">Arc Welding (SMAW)</a>
+    <a href="list.html#mig">MIG Welding</a>
+    <a href="list.html#tig">TIG Welding</a>
+    <a href="list.html#safety">Workshop Safety</a>
+    <a href="list.html#advanced">Advanced Fabrication</a>
+  </div>
+</div>
+
+  </nav>
+  <button id="darkToggle">Dark Mode</button>
+
+  <div id="menuIcon">☰</div>
+
+<div id="mobileMenu">
+  <span id="closeMenu">✕</span>
+  <a href="#about">About</a>
+  <a href="#services">Services</a>
+  <a href="#projects">Projects</a>
+  <a href="#catalogue">Catalogue</a>
+  <a href="#testimonials">Testimonials</a>
+  <a href="#contact">Contact</a>
+  <a href="list.html">Courses</a>
+</div>
+
+<div id="menuOverlay"></div>
+
+</header>
+
+<section class="hero">
+  <img src="./fab.jpg" alt="Adiele Fabian Chinemerem" style="width:300px; height:300px; border-radius:50%; border:4px solid #d4af37; object-fit:cover; margin-bottom:20px;">
+  <h2>Premium Steel Works | Gates • Doors • Rails</h2>
+  <p>Engineered with precision, built to last.</p>
+</section>
+
+<section class="section" id="about">
+  <h3>About Me</h3>
+  <p>I am a certified Mechanical Engineer and professional welder with experience in Azzunna, Uchman, and Innotech Welding Company. I specialize in steel gates, railings, doors, frames, and structural fabrication.</p>
+</section>
+
+<section class="section" id="services">
+  <h3>Services</h3>
+  <ul>
+    <li>Gate Fabrication</li>
+    <li>Security Doors</li>
+    <li>Protective Railings</li>
+    <li>Structural Works</li>
+    <li>General Welding & Repairs</li>
+  </ul>
+</section>
+
+<section class="section" id="projects">
+  <h3>Project Gallery</h3>
+  <div class="gallery">
+    <img src="metaljp.jpg" onclick="openPopup(this)">
+    <img src="welding1.jpg" onclick="openPopup(this)">
+    <img src="welding3.jpeg" onclick="openPopup(this)">
+    <img src="welding4.jpg" onclick="openPopup(this)">
+    <img src="metal 8.jpg" onclick="openPopup(this)">
+    <img src="meatal 6.jpg" onclick="openPopup(this)">
+    <img src="metal 9.jpg" onclick="openPopup(this)">
+    <img src="tank stand 1.jpg" onclick="openPopup(this)">
+    <img src="tank stand 2.jpg" onclick="openPopup(this)">
+  </div>
+</section>
+
+<section class="section" id="catalogue">
+  <h3>Metal Works Catalogue</h3>
+  <div class="catalogue">
+    
+    <div class="catalogue-item">
+      <img src="metal door 1.jpg" alt="Steel Gate">
+      <h4>Steel Gate Modern</h4>
+      <p>Price: ₦75,000</p>
+      <button onclick="openPayment('Steel Gate Modern','₦75,000')">Pay Now</button>
+    </div>
+    <div class="catalogue-item">
+      <img src="metal door two.jpg" alt="Security Door">
+      <h4>Security Door</h4>
+      <p>Price: ₦120,000</p>
+      <button onclick="openPayment('Security Door','₦120,000')">Pay Now</button>
+    </div>
+    <div class="catalogue-item">
+      <img src="metal door 3.jpg" alt="Doors">
+      <h4>Doors</h4>
+      <p>Price: ₦149,000 </p>
+      <button onclick="openPayment('Doors','₦149,000')">Pay Now</button>
+    </div>
+
+    <div class="catalogue-item">
+      <img src="metal door 4.jpg" alt="Doors">
+      <h4>Doors</h4>
+      <p>Price: ₦180,000 </p>
+      <button onclick="openPayment('Doors','₦180,000')">Pay Now</button>
+    </div>
+
+    <div class="catalogue-item">
+      <img src="metal door 5.jpg" alt="Doors">
+      <h4>Doors</h4>
+      <p>Price: ₦130,000 </p>
+      <button onclick="openPayment('Doors','₦130,000')">Pay Now</button>
+    </div>
+
+    <div class="catalogue-item">
+      <img src="meatal 6.jpg" alt="Doors">
+      <h4>Doors</h4>
+      <p>Price: ₦170,000 </p>
+      <button onclick="openPayment('Doors','₦170,000')">Pay Now</button>
+    </div>
+
+    <div class="catalogue-item">
+      <img src="metal door 7.jpg" alt="Doors">
+      <h4>Doors</h4>
+      <p>Price: ₦149,000 </p>
+      <button onclick="openPayment('Doors','₦149,000')">Pay Now</button>
+    </div>
+
+    <div class="catalogue-item">
+      <img src="metal 8.jpg" alt="Doors">
+      <h4>Doors</h4>
+      <p>Price: ₦188,000 </p>
+      <button onclick="openPayment('Doors','₦188,000')">Pay Now</button>
+    </div>
+
+
+    <div class="catalogue-item">
+      <img src="metal 9.jpg" alt="Doors">
+      <h4>Fence</h4>
+      <p>Price: ₦199,000 </p>
+      <button onclick="openPayment('Doors','₦199,000')">Pay Now</button>
+    </div>
+
+    <div class="catalogue-item">
+      <img src="metal5.jpg" alt="Doors">
+      <h4>Rails</h4>
+      <p>Price: ₦200,000 </p>
+      <button onclick="openPayment('Doors','₦200,000')">Pay Now</button>
+    </div>
+
+
+    <div class="catalogue-item">
+      <img src="metal7.jpg" alt="Doors">
+      <h4>Industrial Weld</h4>
+      <p>Price: ₦190,000 </p>
+      <button onclick="openPayment('Doors','₦190,000')">Pay Now</button>
+    </div>
+
+    <div class="catalogue-item">
+      <img src="metaljp.jpg" alt="Doors">
+      <h4>Factory</h4>
+      <p>Price: ₦184,000 </p>
+      <button onclick="openPayment('Doors','₦184,000')">Pay Now</button>
+    </div>
+    
+
+  </div>
+</section>
+
+
+<div id="paymentModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:10001; justify-content:center; align-items:center;">
+  <div style="background:white; padding:30px; border-radius:12px; max-width:450px; width:90%; text-align:center; position:relative;">
+    <h3 id="paymentItemTitle">Payment</h3>
+    <p id="paymentItemPrice"></p>
+    
+    <label>
+      <input type="radio" name="payMethod" value="transfer" checked> Bank Transfer
+    </label>
+    <label>
+      <input type="radio" name="payMethod" value="card"> Card Payment
+    </label>
+
+    <div id="transferSection" style="margin-top:15px;">
+      <p>Bank: UBA</p>
+      <p>Account Name: Adiele Fabian Chinemerem</p>
+      <p>Account Number: <span id="accountNumber">2172360489</span> <button onclick="copyAccount()">Copy</button></p>
+      <button onclick="alert('Please transfer and notify us. Thank you!')">Make Payment</button>
+    </div>
+
+    <div id="cardSection" style="display:none; margin-top:15px;">
+      <input type="text" placeholder="Card Number" maxlength="16"><br>
+      <input type="text" placeholder="Expiry MM/YY" maxlength="5" style="margin-top:10px;"><br>
+      <input type="text" placeholder="CVV" maxlength="3" style="margin-top:10px;"><br>
+      <button style="margin-top:15px;" onclick="alert('Payment successful!')">Make Payment</button>
+    </div>
+
+    <button style="position:absolute; top:10px; right:10px; font-size:18px; background:transparent; border:none; cursor:pointer;" onclick="closePayment()">✕</button>
+  </div>
+</div>
+
+<section class="section" id="testimonials">
+  <h3>Client Testimonials</h3>
+  <div class="testimonials">
+    <div class="test-box">“I have worked with several welders in the past, but Fabian Welding & Fabrication exceeded all expectations. The quality of the steel gates installed at my property is exceptional. The attention to detail, precision, and finishing of each project reflect a professional who genuinely cares about delivering the best possible outcome. The team communicated effectively throughout the process, giving updates and suggestions where necessary. I highly recommend Fabian to anyone seeking durable, stylish, and secure metal works. The entire experience was seamless, and the products have significantly enhanced both the security and aesthetic appeal of my home. Truly impressive workmanship that combines strength with design elegance. I am thoroughly satisfied and will return for future projects without hesitation.”</div>
+
+    <div class="test-box">“Working with Fabian Welding & Fabrication was a remarkable experience. From the first consultation to the final installation, every step was handled with professionalism and skill. They fabricated a modern steel gate for my residence, ensuring that it was both sturdy and visually appealing. The materials used were of top quality, and the finishing was flawless. The installation team was punctual, courteous, and meticulous in their work, leaving the site clean and organized. This company is reliable, detail-oriented, and truly committed to excellence. Their expertise in welding and metal fabrication is evident in every project they undertake. I am extremely pleased with the result and the level of service provided. I highly recommend them for any welding or metalwork needs.”</div>
+
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <h3>Contact</h3>
+  <form>
+    <input type="text" placeholder="Your Name" required />
+    <input type="email" placeholder="Your Email" required />
+    <textarea rows="5" placeholder="Your Message"></textarea>
+    <button>Send Message</button>
+  </form>
+</section>
+
+<a class="whatsapp-btn" href="https://wa.me/2348130309808">WhatsApp Us</a>
+
+<footer>© 2025 Fabian Welding & Fabrication. All Rights Reserved.</footer>
+
+<script>
+const toggle = document.getElementById('darkToggle');
+toggle.onclick = () => { document.body.classList.toggle('dark'); };
+
+window.onload = () => { document.getElementById('loader').style.display='none'; };
+
+function openPopup(img){ document.getElementById('popup-img').src = img.src; document.getElementById('popup').style.display='flex'; }
+function closePopup(){ document.getElementById('popup').style.display='none'; }
+
+const correctUser = "Adiele Fabian Chinemerem";
+const correctPass = "Fabian001";
+
+function adminLogin(){
+  let user = document.getElementById("adminUser").value.trim();
+  let pass = document.getElementById("adminPass").value.trim();
+  let msg = document.getElementById("loginMsg");
+
+  if(user === correctUser && pass === correctPass){
+    msg.style.color = "green";
+    msg.innerText = "Login Successful!";
+    setTimeout(() => { document.getElementById("loginPopup").style.display = "none"; }, 700);
+  } else {
+    msg.style.color = "red";
+    msg.innerText = "Incorrect Username or Password!";
+  }
+}
+
+
+function openPayment(item, price){
+  document.getElementById('paymentItemTitle').innerText = item;
+  document.getElementById('paymentItemPrice').innerText = price;
+  document.getElementById('paymentModal').style.display = 'flex';
+  showPaymentSection(); 
+}
+
+function closePayment(){
+  document.getElementById('paymentModal').style.display = 'none';
+}
+
+
+document.querySelectorAll('input[name="payMethod"]').forEach(radio => {
+  radio.addEventListener('change', showPaymentSection);
+});
+
+function showPaymentSection(){
+  const method = document.querySelector('input[name="payMethod"]:checked').value;
+  document.getElementById('transferSection').style.display = (method==='transfer')?'block':'none';
+  document.getElementById('cardSection').style.display = (method==='card')?'block':'none';
+}
+
+
+function copyAccount(){
+  const acc = document.getElementById('accountNumber').innerText;
+  navigator.clipboard.writeText(acc);
+  alert('Account Number copied: ' + acc);
+}
+</script>
+
+
+<script>
+const menuIcon = document.getElementById('menuIcon');
+const mobileMenu = document.getElementById('mobileMenu');
+const closeMenu = document.getElementById('closeMenu');
+const overlay = document.getElementById('menuOverlay');
+
+menuIcon.onclick = () => {
+  mobileMenu.classList.add('active');
+  overlay.classList.add('active');
+};
+
+closeMenu.onclick = closeAll;
+overlay.onclick = closeAll;
+
+function closeAll() {
+  mobileMenu.classList.remove('active');
+  overlay.classList.remove('active');
+}
+document.querySelectorAll('#mobileMenu a').forEach(link => {
+  link.addEventListener('click', closeAll);
+});
+</script>
+
+
+</body>
+</html>
+
